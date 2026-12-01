@@ -252,7 +252,14 @@ input[type="text"], input:not([type]) {
 
 .ticks i.done, .ticks i.now { background: var(--navy); }
 
-.quiz h1 { font-size: clamp(1.8rem, 4vw, 3rem); max-width: 18ch; }
+.quiz h1 { font-size: clamp(1.7rem, 3.2vw, 2.55rem); max-width: 22em; }
+
+.scene {
+  max-width: 40rem;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
 
 .options {
   display: grid;
@@ -302,25 +309,42 @@ input[type="text"], input:not([type]) {
 .option:focus-within { outline: 2px solid var(--navy); outline-offset: 3px; }
 .option:has(input:checked):focus-within { outline-color: #8fb4d6; }
 
+.option-text {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
 .option-text em {
   display: inline-grid;
   place-items: center;
   min-width: 1.25rem;
-  margin-right: 8px;
+  margin-top: 3px;
   color: var(--ink-soft);
   font-style: normal;
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
 
-.option:has(input:checked) .option-text em { color: #c9d3df; }
+.choice { display: block; }
+
+.example {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.option:has(input:checked) .option-text em,
+.option:has(input:checked) .example { color: #c5d0dc; }
+
+.gap .example { margin-top: 2px; }
 
 .quiz .actions {
-  position: sticky;
-  bottom: 0;
   margin-top: 18px;
-  padding: 16px 0 8px;
-  background: linear-gradient(to top, var(--paper) 65%, rgba(243, 239, 230, 0));
+  padding: 8px 0 24px;
 }
 
 .result-actions {

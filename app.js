@@ -95,6 +95,7 @@
           </div>
         </header>
         <h1 id="q-title" tabindex="-1" data-focus>${escapeHtml(question.prompt)}</h1>
+        ${question.scene ? `<p class="scene">${escapeHtml(question.scene)}</p>` : ""}
         <div class="options" role="radiogroup" aria-labelledby="q-title">
           ${question.options
             .map(
@@ -102,7 +103,13 @@
               <label class="option">
                 <input type="radio" name="answer" value="${option.level}" ${selected === option.level ? "checked" : ""}>
                 <span class="mark" aria-hidden="true"></span>
-                <span class="option-text"><em>${i + 1}</em> ${escapeHtml(option.text)}</span>
+                <span class="option-text">
+                  <em>${i + 1}</em>
+                  <span>
+                    <span class="choice">${escapeHtml(option.text)}</span>
+                    ${option.example ? `<span class="example">${escapeHtml(option.example)}</span>` : ""}
+                  </span>
+                </span>
               </label>`
             )
             .join("")}
@@ -172,7 +179,7 @@
                <ul class="gap">
                  ${result.gap
                    .map(
-                     (item) => `<li><strong>${escapeHtml(item.kicker)}</strong><span>${escapeHtml(item.text)}</span></li>`
+                     (item) => `<li><strong>${escapeHtml(item.kicker)}</strong><span>${escapeHtml(item.text)}</span>${item.example ? `<span class="example">${escapeHtml(item.example)}</span>` : ""}</li>`
                    )
                    .join("")}
                </ul>`
